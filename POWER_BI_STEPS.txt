@@ -1,0 +1,12 @@
+POWER BI QUICK STEPS
+1. Open Power BI Desktop.
+2. Select Get data > Text/CSV.
+3. Choose data/sales_data.csv.
+4. Select Load.
+5. Add four Card visuals: Sales (Sum), Profit (Sum), Order_ID (Count), Sales (Average).
+6. Add a Line chart: Order_Date on X-axis; Sales and Profit in Values.
+7. Add a Clustered column chart: Region on X-axis; Sales in Values.
+8. Add a Donut chart: Category in Legend; Sales in Values.
+9. Add a Bar chart: Product on Y-axis; Sales in X-axis; sort descending and show top 8.
+10. Save as Sales_Performance_Analysis.pbix.
+Note: This project includes a ready-made HTML dashboard and a CSV. The PBIX file must be saved from Power BI Desktop on your computer.

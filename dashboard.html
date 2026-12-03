@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Performance Analysis Dashboard</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f3f5f9;color:#172033}
+header{background:#172b4d;color:white;padding:28px 5vw}
+main{max-width:1150px;margin:24px auto;padding:0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card,.chart{background:white;border-radius:12px;padding:18px;box-shadow:0 2px 10px #17203312;margin-bottom:16px}
+.kpi{font-size:28px;font-weight:700;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.note{font-size:13px;color:#536078;line-height:1.5}
+</style></head><body>
+<header><h1>Sales Performance Analysis</h1><p>Interactive overview of sales, profit, products, categories and regions</p></header>
+<main>
+<div class="cards">
+<div class="card"><div>Total Sales</div><div class="kpi">$643,348</div></div>
+<div class="card"><div>Total Profit</div><div class="kpi">$206,029</div></div>
+<div class="card"><div>Total Orders</div><div class="kpi">600</div></div>
+<div class="card"><div>Average Order Value</div><div class="kpi">$1,072</div></div>
+</div>
+<div class="grid">
+<div class="chart"><div id="monthly" style="height:360px"></div></div>
+<div class="chart"><div id="region" style="height:360px"></div></div>
+<div class="chart"><div id="category" style="height:360px"></div></div>
+<div class="chart"><div id="products" style="height:360px"></div></div>
+</div>
+<p class="note"><b>Dataset note:</b> This is a simulated practice dataset created for this assignment. It does not represent a real company or actual customer transactions. Currency is shown as generic dollars for demonstration.</p>
+</main>
+<script>
+const monthly=[{"Month": "2025-01", "Sales": 45568.7, "Profit": 15202.66}, {"Month": "2025-02", "Sales": 40497.65, "Profit": 13205.34}, {"Month": "2025-03", "Sales": 76420.05, "Profit": 25787.79}, {"Month": "2025-04", "Sales": 60063.0, "Profit": 18374.22}, {"Month": "2025-05", "Sales": 64665.65, "Profit": 19737.56}, {"Month": "2025-06", "Sales": 32109.55, "Profit": 10536.21}, {"Month": "2025-07", "Sales": 57017.55, "Profit": 17863.29}, {"Month": "2025-08", "Sales": 67318.45, "Profit": 21540.1}, {"Month": "2025-09", "Sales": 48727.4, "Profit": 15487.15}, {"Month": "2025-10", "Sales": 58201.6, "Profit": 18479.74}, {"Month": "2025-11", "Sales": 37461.2, "Profit": 11363.28}, {"Month": "2025-12", "Sales": 55297.2, "Profit": 18451.64}];
+const regions=[{"Region": "East", "Sales": 191693.6}, {"Region": "West", "Sales": 174225.95}, {"Region": "North", "Sales": 153260.65}, {"Region": "South", "Sales": 124167.8}];
+const cats=[{"Category": "Technology", "Sales": 378851.5, "Profit": 121200.59}, {"Category": "Furniture", "Sales": 224509.6, "Profit": 72356.11}, {"Category": "Office Supplies", "Sales": 39986.9, "Profit": 12472.28}];
+const products=[{"Product": "Printer", "Sales": 96968.8}, {"Product": "Monitor", "Sales": 76389.9}, {"Product": "Keyboard", "Sales": 72776.05}, {"Product": "Laptop", "Sales": 70514.3}, {"Product": "Desk", "Sales": 64351.35}, {"Product": "Mouse", "Sales": 62202.45}, {"Product": "Bookshelf", "Sales": 61310.9}, {"Product": "Office Chair", "Sales": 52295.15}];
+Plotly.newPlot('monthly',[{x:monthly.map(x=>x.Month),y:monthly.map(x=>x.Sales),name:'Sales',type:'scatter',mode:'lines+markers'},{x:monthly.map(x=>x.Month),y:monthly.map(x=>x.Profit),name:'Profit',type:'scatter',mode:'lines+markers'}],{title:'Monthly Sales and Profit',margin:{t:50}},{responsive:true});
+Plotly.newPlot('region',[{x:regions.map(x=>x.Region),y:regions.map(x=>x.Sales),type:'bar'}],{title:'Sales by Region',margin:{t:50}},{responsive:true});
+Plotly.newPlot('category',[{labels:cats.map(x=>x.Category),values:cats.map(x=>x.Sales),type:'pie',hole:.35}],{title:'Sales Share by Category',margin:{t:50}},{responsive:true});
+Plotly.newPlot('products',[{x:products.map(x=>x.Sales),y:products.map(x=>x.Product),type:'bar',orientation:'h'}],{title:'Top Products by Sales',margin:{t:50}},{responsive:true});
+</script></body></html>
